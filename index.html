@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Filipino Food Roulette</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff9966, #ff5e62);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  select, button {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    margin: 10px;
+  }
+
+  button {
+    background: #ffd194;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ffb347;
+  }
+
+  .wheel {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    margin: 20px auto;
+    border: 8px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+      #ff9a8b,
+      #ff6a88,
+      #ff99ac,
+      #fbc2eb,
+      #a18cd1,
+      #fbc8d4
+    );
+    transition: transform 3s ease-out;
+  }
+
+  .pointer {
+    font-size: 30px;
+  }
+
+  .result {
+    background: rgba(0,0,0,0.25);
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🇵🇭 Filipino Food Roulette</h1>
+<p>Choose a meal and spin the wheel!</p>
+
+<select id="meal">
+  <option value="breakfast">Breakfast</option>
+  <option value="lunch">Lunch</option>
+  <option value="dinner">Dinner</option>
+</select>
+
+<button onclick="spin()">🎡 Spin the Wheel</button>
+
+<div class="wheel" id="wheel">
+  <div class="pointer">🍽️</div>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+const foods = [
+  // BREAKFAST
+  { name: "Chicken Adobo Flakes", meal: "breakfast", recipe: "Shred cooked chicken adobo. Pan-fry until crispy. Serve with rice and egg." },
+  { name: "Tortang Talong", meal: "breakfast", recipe: "Grill eggplant, peel skin, dip in egg, pan-fry until golden." },
+  { name: "Pork Longganisa", meal: "breakfast", recipe: "Pan-fry longganisa with a little water until cooked and caramelized." },
+  { name: "Daing na Bangus", meal: "breakfast", recipe: "Marinate milkfish in vinegar, garlic, pepper. Pan-fry until crisp." },
+  { name: "Chicken Tinapa Style", meal: "breakfast", recipe: "Smoke or pan-fry marinated chicken with salt until flavorful." },
+
+  // LUNCH
+  { name: "Chicken Adobo", meal: "lunch", recipe: "Simmer chicken in soy sauce, vinegar, garlic, bay leaf, and pepper." },
+  { name: "Pork Sinigang", meal: "lunch", recipe: "Boil pork with tomatoes, onions, and sinigang mix. Add vegetables." },
+  { name: "Pinakbet", meal: "lunch", recipe: "Sauté vegetables with garlic, onion, bagoong, and a little water." },
+  { name: "Fried Bangus", meal: "lunch", recipe: "Season milkfish and deep-fry until golden brown." },
+  { name: "Chicken Afritada", meal: "lunch", recipe: "Simmer chicken in tomato sauce with potatoes and carrots." },
+  { name: "Ginisang Ampalaya", meal: "lunch", recipe: "Sauté bitter melon with egg, garlic, and onion." },
+  { name: "Pork Menudo", meal: "lunch", recipe: "Cook pork in tomato sauce with potatoes and carrots." },
+
+  // DINNER
+  { name: "Chicken Tinola", meal: "dinner", recipe: "Boil chicken with ginger, garlic, green papaya, and chili leaves." },
+  { name: "Grilled Pork Chop", meal: "dinner", recipe: "Marinate pork chops in soy sauce and calamansi. Grill until cooked." },
+  { name: "Sinigang na Bangus", meal: "dinner", recipe: "Boil bangus with tomatoes and sour broth. Add vegetables." },
+  { name: "Chopsuey", meal: "dinner", recipe: "Stir-fry mixed vegetables with garlic and chicken broth." },
+  { name: "Chicken Curry (Pinoy)", meal: "dinner", recipe: "Cook chicken in coconut milk with curry powder and vegetables." },
+  { name: "Pork Adobo", meal: "dinner", recipe: "Simmer pork in soy sauce, vinegar, garlic, and pepper." },
+  { name: "Ginisang Sitaw at Kalabasa", meal: "dinner", recipe: "Sauté string beans and squash with garlic and onion." }
+];
+
+function spin() {
+  const meal = document.getElementById("meal").value;
+  const choices = foods.filter(f => f.meal === meal);
+  const selected = choices[Math.floor(Math.random() * choices.length)];
+
+  const wheel = document.getElementById("wheel");
+  const rotation = Math.floor(Math.random() * 360) + 720;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  setTimeout(() => {
+    document.getElementById("result").innerHTML = `
+      <h2>${selected.name}</h2>
+      <p><strong>Easy Recipe:</strong> ${selected.recipe}</p>
+    `;
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
